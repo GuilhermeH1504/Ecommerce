@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+
+{% block title %}Inicio - Ecomm Project{% endblock %}
+{% block page_title %}Painel{% endblock %}
+
+{% block content %}
+<div class="dash-head mb-4">
+    <div>
+        <span class="dash-eyebrow">Painel do e-commerce</span>
+        <h2 class="dash-title">Ola! Aqui esta o resumo do seu negocio.</h2>
+        <p class="dash-subtitle">Controle clientes, produtos, pedidos e notas fiscais em um so lugar.</p>
+    </div>
+    <div class="d-flex flex-wrap gap-2">
+        <a href="{% url 'create_pedido' %}" class="btn btn-primary">
+            <i class="bi bi-plus-lg me-1"></i>Novo pedido
+        </a>
+        <a href="{% url 'list_produtos' %}" class="btn btn-outline-secondary">
+            <i class="bi bi-box-seam me-1"></i>Ver produtos
+        </a>
+    </div>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-6 col-lg-3">
+        <div class="kpi-card">
+            <div class="kpi-icon bg-primary-subtle text-primary"><i class="bi bi-people"></i></div>
+            <div class="kpi-value">{{ total_clientes|default:0 }}</div>
+            <div class="kpi-label">Clientes</div>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="kpi-card">
+            <div class="kpi-icon bg-success-subtle text-success"><i class="bi bi-box"></i></div>
+            <div class="kpi-value">{{ total_produtos|default:0 }}</div>
+            <div class="kpi-label">Produtos</div>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="kpi-card">
+            <div class="kpi-icon bg-warning-subtle text-warning"><i class="bi bi-receipt"></i></div>
+            <div class="kpi-value">{{ total_pedidos|default:0 }}</div>
+            <div class="kpi-label">Pedidos</div>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="kpi-card">
+            <div class="kpi-icon bg-info-subtle text-info"><i class="bi bi-file-earmark-text"></i></div>
+            <div class="kpi-value">{{ total_notas|default:0 }}</div>
+            <div class="kpi-label">Notas fiscais</div>
+        </div>
+    </div>
+</div>
+
+<div class="quick-links-card">
+    <h2 class="h6 text-uppercase text-secondary mb-3">Acesso rapido</h2>
+    <div class="row g-2">
+        <div class="col-md-6 col-lg-3">
+            <a class="quick-link" href="{% url 'list_clients' %}">
+                <span class="quick-link-icon bg-primary-subtle text-primary"><i class="bi bi-people"></i></span>
+                <span class="quick-link-body">
+                    <span class="quick-link-title">Clientes</span>
+                    <span class="quick-link-desc">Cadastro e consulta de compradores.</span>
+                </span>
+                <i class="bi bi-chevron-right quick-link-arrow"></i>
+            </a>
+        </div>
+        <div class="col-md-6 col-lg-3">
+            <a class="quick-link" href="{% url 'list_produtos' %}">
+                <span class="quick-link-icon bg-success-subtle text-success"><i class="bi bi-box"></i></span>
+                <span class="quick-link-body">
+                    <span class="quick-link-title">Produtos</span>
+                    <span class="quick-link-desc">Preco, estoque, NCM e categoria.</span>
+                </span>
+                <i class="bi bi-chevron-right quick-link-arrow"></i>
+            </a>
+        </div>
+        <div class="col-md-6 col-lg-3">
+            <a class="quick-link" href="{% url 'list_pedidos' %}">
+                <span class="quick-link-icon bg-warning-subtle text-warning"><i class="bi bi-receipt"></i></span>
+                <span class="quick-link-body">
+                    <span class="quick-link-title">Pedidos</span>
+                    <span class="quick-link-desc">Acompanhamento do ciclo de venda.</span>
+                </span>
+                <i class="bi bi-chevron-right quick-link-arrow"></i>
+            </a>
+        </div>
+        <div class="col-md-6 col-lg-3">
+            <a class="quick-link" href="{% url 'list_notas' %}">
+                <span class="quick-link-icon bg-info-subtle text-info"><i class="bi bi-file-earmark-text"></i></span>
+                <span class="quick-link-body">
+                    <span class="quick-link-title">Fiscal</span>
+                    <span class="quick-link-desc">Consulta de notas fiscais emitidas.</span>
+                </span>
+                <i class="bi bi-chevron-right quick-link-arrow"></i>
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %}Notas fiscais - Ecomm Project{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1 class="h3 mb-1">Notas fiscais</h1>
+        <p class="text-secondary mb-0">Consulta fiscal dos pedidos faturados.</p>
+    </div>
+</div>
+
+<div class="card">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>Numero</th>
+                    <th>Serie</th>
+                    <th>Cliente</th>
+                    <th>Pedido</th>
+                    <th>Status</th>
+                    <th>Total</th>
+                    <th class="text-end">Acoes</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for nota in notas %}
+                    <tr>
+                        <td class="fw-semibold">{{ nota.numero }}</td>
+                        <td>{{ nota.serie }}</td>
+                        <td>{{ nota.cliente }}</td>
+                        <td>#{{ nota.pedido_id }}</td>
+                        <td>
+                            {% if nota.status == 'A' %}
+                                <span class="badge text-bg-success">{{ nota.get_status_display }}</span>
+                            {% elif nota.status == 'P' %}
+                                <span class="badge text-bg-warning">{{ nota.get_status_display }}</span>
+                            {% else %}
+                                <span class="badge text-bg-danger">{{ nota.get_status_display }}</span>
+                            {% endif %}
+                        </td>
+                        <td>R$ {{ nota.valor_total }}</td>
+                        <td class="text-end">
+                            <a class="btn btn-outline-secondary btn-sm" href="{% url 'detail_nota' nota.pk %}">
+                                <i class="bi bi-eye me-1"></i>Detalhes
+                            </a>
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="7" class="text-center text-secondary py-4">Nenhuma nota fiscal cadastrada.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

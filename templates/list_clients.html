@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block title %}Clientes - Ecomm Project{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1 class="h3 mb-1">Clientes</h1>
+        <p class="text-secondary mb-0">Cadastro de pessoas fisicas e juridicas.</p>
+    </div>
+    <a href="{% url 'create_client' %}" class="btn btn-primary">
+        <i class="bi bi-plus-lg me-1"></i>Novo cliente
+    </a>
+</div>
+
+<div class="card">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>Nome</th>
+                    <th>CPF/CNPJ</th>
+                    <th>Email</th>
+                    <th>Telefone</th>
+                    <th>Tipo</th>
+                    <th>Limite</th>
+                    <th>Status</th>
+                    <th class="text-end">Acoes</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for client in clients %}
+                    <tr>
+                        <td class="fw-semibold">{{ client.name }}</td>
+                        <td>{{ client.cpf_cnpj }}</td>
+                        <td>{{ client.email }}</td>
+                        <td>{{ client.phone }}</td>
+                        <td>{{ client.get_tipo_pessoa_display }}</td>
+                        <td>R$ {{ client.limite_credito }}</td>
+                        <td>
+                            {% if client.ativo %}
+                                <span class="badge text-bg-success">Ativo</span>
+                            {% else %}
+                                <span class="badge text-bg-secondary">Inativo</span>
+                            {% endif %}
+                        </td>
+                        <td class="text-end">
+                            <div class="btn-group btn-group-sm" role="group">
+                                <a class="btn btn-outline-secondary" href="{% url 'edit_cliente' client.pk %}" title="Editar">
+                                    <i class="bi bi-pencil"></i>
+                                </a>
+                                <a class="btn btn-outline-danger" href="{% url 'delete_cliente' client.pk %}" title="Excluir">
+                                    <i class="bi bi-trash"></i>
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="8" class="text-center text-secondary py-4">Nenhum cliente cadastrado.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

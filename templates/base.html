@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Ecomm Project{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        :root {
+            --app-bg: #f3f4f8;
+            --app-border: #e4e7ec;
+            --app-ink: #0f172a;
+            --app-ink-soft: #667085;
+            --app-accent: #4f46e5;
+            --app-accent-soft: #eef2ff;
+            --sidebar-bg: #0f172a;
+            --sidebar-ink: #94a3b8;
+            --sidebar-w: 260px;
+
+            /* Re-tint Bootstrap's "primary" to match the sidebar accent everywhere (buttons, badges, links, subtle backgrounds) */
+            --bs-primary: #4f46e5;
+            --bs-primary-rgb: 79, 70, 229;
+            --bs-primary-text-emphasis: #3730a3;
+            --bs-primary-bg-subtle: #eef2ff;
+            --bs-primary-border-subtle: #c7d2fe;
+            --bs-link-color: #4f46e5;
+            --bs-link-color-rgb: 79, 70, 229;
+            --bs-link-hover-color: #4338ca;
+            --bs-link-hover-color-rgb: 67, 56, 202;
+        }
+
+        body {
+            min-height: 100vh;
+            background: var(--app-bg);
+            color: var(--app-ink);
+        }
+
+        .app-layout {
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: var(--sidebar-w);
+            background: var(--sidebar-bg);
+            color: var(--sidebar-ink);
+            padding: 1.35rem 1rem;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar-brand {
+            display: flex;
+            align-items: center;
+            gap: .55rem;
+            color: #fff;
+            font-weight: 700;
+            font-size: 1.05rem;
+            margin-bottom: 1.75rem;
+            padding: 0 .35rem;
+        }
+
+        .sidebar-brand i {
+            color: #818cf8;
+            font-size: 1.2rem;
+        }
+
+        .sidebar-nav {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: .2rem;
+            flex: 1;
+        }
+
+        .sidebar-nav a {
+            display: flex;
+            align-items: center;
+            gap: .7rem;
+            padding: .6rem .75rem;
+            border-radius: .55rem;
+            color: var(--sidebar-ink);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: .92rem;
+            transition: background .15s ease, color .15s ease;
+        }
+
+        .sidebar-nav a i {
+            font-size: 1.05rem;
+            width: 1.25rem;
+            text-align: center;
+        }
+
+        .sidebar-nav a:hover {
+            background: rgba(255, 255, 255, .06);
+            color: #e2e8f0;
+        }
+
+        .sidebar-nav a.active {
+            background: var(--app-accent);
+            color: #fff;
+        }
+
+        .sidebar-cta {
+            margin-top: 1rem;
+        }
+
+        .sidebar-footer {
+            font-size: .72rem;
+            color: #475569;
+            margin-top: 1.5rem;
+            padding: 0 .35rem;
+        }
+
+        /* Main column */
+        .app-main {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .topbar {
+            background: #fff;
+            border-bottom: 1px solid var(--app-border);
+            padding: .85rem 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 1020;
+        }
+
+        .topbar h1 {
+            font-size: 1.02rem;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        .app-content {
+            flex: 1;
+            padding: 1.5rem;
+        }
+
+        .app-footer {
+            border-top: 1px solid var(--app-border);
+            background: #fff;
+            padding: .85rem 1.5rem;
+            font-size: .82rem;
+            color: var(--app-ink-soft);
+        }
+
+        /* Dashboard/home pieces */
+        .dash-head {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .dash-eyebrow {
+            display: inline-block;
+            font-size: .72rem;
+            font-weight: 700;
+            letter-spacing: .06em;
+            text-transform: uppercase;
+            color: var(--app-accent);
+            background: var(--app-accent-soft);
+            padding: .3rem .6rem;
+            border-radius: 999px;
+            margin-bottom: .6rem;
+        }
+
+        .dash-title {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin: 0 0 .35rem;
+            color: var(--app-ink);
+        }
+
+        .dash-subtitle {
+            color: var(--app-ink-soft);
+            margin: 0;
+            max-width: 520px;
+        }
+
+        .kpi-card {
+            background: #fff;
+            border: 1px solid var(--app-border);
+            border-radius: .85rem;
+            padding: 1.1rem 1.25rem;
+            height: 100%;
+            transition: transform .15s ease, box-shadow .15s ease;
+        }
+
+        .kpi-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 22px rgba(15, 23, 42, .07);
+        }
+
+        .kpi-icon {
+            width: 2.4rem;
+            height: 2.4rem;
+            border-radius: .6rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            margin-bottom: .75rem;
+        }
+
+        .kpi-value {
+            font-size: 1.65rem;
+            font-weight: 700;
+            color: var(--app-ink);
+            line-height: 1;
+        }
+
+        .kpi-label {
+            color: var(--app-ink-soft);
+            font-size: .84rem;
+            margin-top: .3rem;
+        }
+
+        .quick-links-card {
+            background: #fff;
+            border: 1px solid var(--app-border);
+            border-radius: .85rem;
+            padding: 1.25rem;
+        }
+
+        .quick-link {
+            display: flex;
+            align-items: center;
+            gap: .85rem;
+            padding: .85rem;
+            border-radius: .7rem;
+            text-decoration: none;
+            color: inherit;
+            border: 1px solid transparent;
+            transition: background .15s ease, border-color .15s ease, transform .15s ease;
+        }
+
+        .quick-link:hover {
+            background: #f8f9fc;
+            border-color: var(--app-border);
+            transform: translateX(2px);
+        }
+
+        .quick-link-icon {
+            width: 2.5rem;
+            height: 2.5rem;
+            border-radius: .6rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 1.1rem;
+        }
+
+        .quick-link-body {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+
+        .quick-link-title {
+            font-weight: 600;
+            color: var(--app-ink);
+        }
+
+        .quick-link-desc {
+            font-size: .82rem;
+            color: var(--app-ink-soft);
+        }
+
+        .quick-link-arrow {
+            margin-left: auto;
+            color: #98a2b3;
+        }
+
+        /* Shared across other pages (lists, forms) */
+        .btn,
+        .form-control,
+        .form-select,
+        .alert,
+        .badge {
+            border-radius: .5rem;
+        }
+
+        .card {
+            border: 1px solid var(--app-border);
+            border-radius: .85rem;
+            box-shadow: 0 1px 2px rgba(15, 23, 42, .03);
+            overflow: hidden;
+        }
+
+        .card-header {
+            background: #f8f9fc;
+            border-bottom: 1px solid var(--app-border);
+            font-weight: 600;
+        }
+
+        .page-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-bottom: 1.25rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--app-border);
+        }
+
+        .page-header h1 {
+            color: var(--app-ink);
+        }
+
+        .table thead th {
+            background: #f8f9fc;
+            color: #64748b;
+            font-size: .78rem;
+            letter-spacing: .04em;
+            text-transform: uppercase;
+            white-space: nowrap;
+            padding: .85rem 1.1rem;
+            border-bottom-width: 1px;
+        }
+
+        .table td {
+            vertical-align: middle;
+            padding: .75rem 1.1rem;
+        }
+
+        .form-shell input:not([type="checkbox"]),
+        .form-shell select,
+        .form-shell textarea {
+            display: block;
+            width: 100%;
+            padding: .5rem .75rem;
+            font-size: 1rem;
+            line-height: 1.5;
+            color: #212529;
+            background-color: #fff;
+            background-clip: padding-box;
+            border: 1px solid #dee2e6;
+            border-radius: .5rem;
+            transition: border-color .15s ease, box-shadow .15s ease;
+        }
+
+        .form-shell input:not([type="checkbox"]):focus,
+        .form-shell select:focus,
+        .form-shell textarea:focus {
+            outline: none;
+            border-color: var(--app-accent);
+            box-shadow: 0 0 0 .2rem rgba(79, 70, 229, .15);
+        }
+
+        .form-shell input[type="checkbox"] {
+            width: 1rem;
+            height: 1rem;
+            margin-right: .5rem;
+        }
+
+        .form-shell label {
+            font-weight: 600;
+            margin-bottom: .35rem;
+        }
+
+        .form-shell .helptext {
+            color: #6c757d;
+            display: block;
+            font-size: .875rem;
+            margin-top: .25rem;
+        }
+
+        /* Delete confirmation panels */
+        .confirm-panel {
+            max-width: 480px;
+            margin: 1.5rem auto 0;
+            text-align: center;
+            padding: 2rem 1.75rem;
+        }
+
+        .confirm-icon {
+            width: 3.25rem;
+            height: 3.25rem;
+            border-radius: 50%;
+            background: #fef2f2;
+            color: #dc2626;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-layout d-flex">
+        <aside class="sidebar offcanvas-lg offcanvas-start" tabindex="-1" id="sidebar">
+            <div class="sidebar-brand">
+                <i class="bi bi-bag-check-fill"></i>
+                <span>Ecomm Project</span>
+                <button type="button" class="btn-close btn-close-white d-lg-none ms-auto" data-bs-dismiss="offcanvas" data-bs-target="#sidebar" aria-label="Fechar"></button>
+            </div>
+            <ul class="sidebar-nav">
+                <li><a href="{% url 'home' %}" class="{% if request.resolver_match.url_name == 'home' %}active{% endif %}"><i class="bi bi-house"></i>Início</a></li>
+                <li><a href="{% url 'list_clients' %}" class="{% if request.resolver_match.url_name == 'list_clients' %}active{% endif %}"><i class="bi bi-people"></i>Clientes</a></li>
+                <li><a href="{% url 'list_produtos' %}" class="{% if request.resolver_match.url_name == 'list_produtos' %}active{% endif %}"><i class="bi bi-box"></i>Produtos</a></li>
+                <li><a href="{% url 'list_pedidos' %}" class="{% if request.resolver_match.url_name == 'list_pedidos' %}active{% endif %}"><i class="bi bi-receipt"></i>Pedidos</a></li>
+                <li><a href="{% url 'list_notas' %}" class="{% if request.resolver_match.url_name == 'list_notas' %}active{% endif %}"><i class="bi bi-file-earmark-text"></i>Fiscal</a></li>
+            </ul>
+            <div class="sidebar-cta">
+                <a href="{% url 'create_pedido' %}" class="btn btn-primary w-100">
+                    <i class="bi bi-plus-lg me-1"></i>Novo pedido
+                </a>
+            </div>
+            <div class="sidebar-footer">Django + Bootstrap</div>
+        </aside>
+
+        <div class="app-main">
+            <header class="topbar">
+                <button class="btn btn-outline-secondary btn-sm d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebar" aria-controls="sidebar">
+                    <i class="bi bi-list"></i>
+                </button>
+                <h1>{% block page_title %}Painel{% endblock %}</h1>
+            </header>
+
+            <main class="app-content">
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="alert alert-{{ message.tags|default:'info' }} mb-3">{{ message }}</div>
+                    {% endfor %}
+                {% endif %}
+
+                {% block content %}{% endblock %}
+            </main>
+
+            <footer class="app-footer">
+                Django + Bootstrap para o e-commerce.
+            </footer>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

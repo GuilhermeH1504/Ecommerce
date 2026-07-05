@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}Nota fiscal - Ecomm Project{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1 class="h3 mb-1">Nota fiscal {{ nota.numero }}/{{ nota.serie }}</h1>
+        <p class="text-secondary mb-0">{{ nota.cliente }}</p>
+    </div>
+    <a href="{% url 'list_notas' %}" class="btn btn-outline-secondary">
+        <i class="bi bi-arrow-left me-1"></i>Voltar
+    </a>
+</div>
+
+<div class="row g-3">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-header bg-white fw-semibold">Dados fiscais</div>
+            <div class="card-body">
+                <dl class="row mb-0">
+                    <dt class="col-sm-4">Pedido</dt>
+                    <dd class="col-sm-8">#{{ nota.pedido_id }}</dd>
+                    <dt class="col-sm-4">Status</dt>
+                    <dd class="col-sm-8">
+                        {% if nota.status == 'A' %}
+                            <span class="badge text-bg-success">{{ nota.get_status_display }}</span>
+                        {% elif nota.status == 'P' %}
+                            <span class="badge text-bg-warning">{{ nota.get_status_display }}</span>
+                        {% else %}
+                            <span class="badge text-bg-danger">{{ nota.get_status_display }}</span>
+                        {% endif %}
+                    </dd>
+                    <dt class="col-sm-4">Quantidade</dt>
+                    <dd class="col-sm-8">{{ nota.quantidade }}</dd>
+                    <dt class="col-sm-4">Valor unitario</dt>
+                    <dd class="col-sm-8">R$ {{ nota.valor_unit }}</dd>
+                    <dt class="col-sm-4">Desconto</dt>
+                    <dd class="col-sm-8">R$ {{ nota.valor_desc }}</dd>
+                    <dt class="col-sm-4">NCM</dt>
+                    <dd class="col-sm-8">{{ nota.ncm }}</dd>
+                    <dt class="col-sm-4">Aliquota ICMS</dt>
+                    <dd class="col-sm-8">{{ nota.aliq_icms }}%</dd>
+                </dl>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="card bg-primary text-white">
+            <div class="card-body">
+                <div class="small opacity-75">Valor total</div>
+                <div class="display-6 fw-bold">R$ {{ nota.valor_total }}</div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
