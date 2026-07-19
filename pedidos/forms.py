@@ -9,6 +9,7 @@ class PedidoForm(forms.ModelForm):
         fields = ['cliente', 'endereco', 'data_entrega', 'valor_frete', 'observacao']
 
         widgets = {
+            
             'data_entrega': forms.DateInput(attrs={'type': 'date'}),
             'valor_frete': forms.NumberInput(attrs={'step': "0.01"}),
             'observacao': forms.Textarea(attrs={'rows': 4}),

@@ -414,6 +414,7 @@
                 <li><a href="{% url 'list_clients' %}" class="{% if request.resolver_match.url_name == 'list_clients' %}active{% endif %}"><i class="bi bi-people"></i>Clientes</a></li>
                 <li><a href="{% url 'list_produtos' %}" class="{% if request.resolver_match.url_name == 'list_produtos' %}active{% endif %}"><i class="bi bi-box"></i>Produtos</a></li>
                 <li><a href="{% url 'list_pedidos' %}" class="{% if request.resolver_match.url_name == 'list_pedidos' %}active{% endif %}"><i class="bi bi-receipt"></i>Pedidos</a></li>
+                <li><a href="{% url 'ver_carrinho' %}" class="{% if request.resolver_match.url_name == 'ver_carrinho' %}active{% endif %}"><i class="bi bi-cart3"></i>Carrinho</a></li>
                 <li><a href="{% url 'list_notas' %}" class="{% if request.resolver_match.url_name == 'list_notas' %}active{% endif %}"><i class="bi bi-file-earmark-text"></i>Fiscal</a></li>
             </ul>
             <div class="sidebar-cta">

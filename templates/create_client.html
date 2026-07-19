@@ -18,6 +18,11 @@
         <form method="post" novalidate>
             {% csrf_token %}
             {% include "includes/form_fields.html" %}
+
+            <hr>
+            <h2 class="h5 mb-3">Endereço</h2>
+            {% include "includes/form_fields.html" with form=endereco_form %}
+
             <div class="d-flex justify-content-end gap-2">
                 <a href="{% url 'list_clients' %}" class="btn btn-outline-secondary">Cancelar</a>
                 <button type="submit" class="btn btn-primary">

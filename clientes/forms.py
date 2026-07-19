@@ -1,5 +1,5 @@
 from django import forms
-from .models import Clientes
+from .models import Clientes, Endereco
 
 class ClientesForm(forms.ModelForm):
     class Meta:
@@ -24,3 +24,17 @@ class ClientesForm(forms.ModelForm):
         if len(numeros) < 10:
             raise forms.ValidationError("Telefone deve ter pelo menos 10 digitos.")
         return telefone
+    
+class EnderecoForm(forms.ModelForm):
+    class Meta:
+        model = Endereco
+        fields = ['logradouro', 'numero', 'complemento', 'bairro', 'cidade', 'estado', 'cep']
+        widgets = {
+            "logradouro": forms.TextInput(attrs={"placeholder": "Logradouro"}),
+            "numero": forms.TextInput(attrs={"placeholder": "Número"}),
+            "complemento": forms.TextInput(attrs={"placeholder": "Complemento"}),
+            "bairro": forms.TextInput(attrs={"placeholder": "Bairro"}),
+            "cidade": forms.TextInput(attrs={"placeholder": "Cidade"}),
+            "estado": forms.TextInput(attrs={"placeholder": "Estado"}),
+            "cep": forms.TextInput(attrs={"placeholder": "CEP"}),
+        }
