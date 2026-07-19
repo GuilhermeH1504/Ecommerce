@@ -48,6 +48,9 @@
                         </td>
                         <td class="text-end">
                             <div class="btn-group btn-group-sm" role="group">
+                                <a class="btn btn-outline-primary" href="{% url 'adicionar_ao_carrinho' produto.pk %}" title="Adicionar ao carrinho">
+                                    <i class="bi bi-cart-plus"></i>
+                                </a>
                                 <a class="btn btn-outline-secondary" href="{% url 'edit_produto' produto.pk %}" title="Editar">
                                     <i class="bi bi-pencil"></i>
                                 </a>

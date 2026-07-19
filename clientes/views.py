@@ -1,6 +1,6 @@
 from django.shortcuts import redirect, render, get_object_or_404
 from .models import Clientes
-from .forms import ClientesForm
+from .forms import ClientesForm, EnderecoForm
 from fiscal.models import NotaFiscal
 from pedidos.models import Pedidos
 from produtos.models import Produto
@@ -19,13 +19,18 @@ def home(request):
 def create_client(request):
     if request.method == "POST":
         form = ClientesForm(request.POST)
-        if form.is_valid():
-            form.save()
+        endereco_form = EnderecoForm(request.POST)
+        if form.is_valid() and endereco_form.is_valid():
+            cliente = form.save()
+            endereco = endereco_form.save(commit=False)
+            endereco.cliente = cliente
+            endereco.save()
             return redirect("list_clients")
     else:
         form = ClientesForm()
+        endereco_form = EnderecoForm()
 
-    return render(request, "create_client.html", {"form": form})
+    return render(request, "create_client.html", {"form": form, "endereco_form": endereco_form})
 
 def list_clients(request):
     clients = Clientes.objects.all()
